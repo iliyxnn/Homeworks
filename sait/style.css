@@ -573,3 +573,70 @@ canvas, video, iframe { max-width: 100%; border: 2px solid navy; border-radius: 
 .saobshtenie { margin-top: 10px; border-radius: 6px; font-weight: bold; }
 .saobshtenie.ok { padding: 10px; background-color: #c8f0c8; color: darkgreen; border: 2px solid green; }
 .saobshtenie.ne { padding: 10px; background-color: #ffd1d1; color: #8b0000; border: 2px solid crimson; }
+
+/* ================= ЗАДАНИЕ 8: ФАКТУРА ================= */
+.faktura {
+    overflow-x: auto;
+    padding: 10px;
+    background-color: #f5f9ff;
+    border: 2px solid navy;
+    border-radius: 10px;
+}
+
+.faktura-vatre { min-width: 820px; }
+
+/* един и същ шаблон от колони за заглавието и за всеки ред, за да са на един ред */
+.zaglavie, .red {
+    display: grid;
+    grid-template-columns: 76px minmax(150px, 1fr) 80px 90px 20px 100px 95px 20px 120px;
+    gap: 8px;
+    align-items: center;
+}
+
+.zaglavie {
+    margin-bottom: 10px;
+    padding: 10px 0;
+    background-color: #e8e8e8;
+    font-weight: bold;
+}
+
+.red { margin-bottom: 8px; }
+
+.red input, .red select { width: 100%; box-sizing: border-box; padding: 6px; }
+.red input[type="number"] { text-align: right; }
+
+.deistvia { display: flex; gap: 6px; }
+
+.ikona {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background-color: #d5ecf9;
+    color: #2a8fd0;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1;
+    border-radius: 4px;
+}
+
+.ikona:hover { background-color: #2a8fd0; color: white; }
+
+.znak { text-align: center; font-size: 20px; font-weight: bold; color: #555555; }
+
+.stoynost, .dyasno { text-align: right; font-weight: bold; }
+
+.dolu { margin: 10px 0; text-indent: 0; color: gray; }
+
+.dds-izbor { text-indent: 0; text-align: right; }
+
+/* ---------- Таблица с общите суми ---------- */
+.obshti {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+.obshti th, .obshti td { padding: 8px 12px; border: 1px solid #aab4c8; text-align: right; }
+.obshti th { background-color: #e8e8e8; }
+.obshti td:first-child, .obshti th:first-child { text-align: center; }
+.obshto-plashtane { font-size: 20px; font-weight: bold; color: darkgreen; background-color: #eaf7ea; }

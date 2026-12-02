@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>ТехноСвят ЕООД - Фактура</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <svg width="70" height="70" viewBox="0 0 100 100" role="img" aria-label="Лого на ТехноСвят">
+        <circle cx="50" cy="50" r="46" fill="navy"/>
+        <ellipse cx="50" cy="50" rx="46" ry="18" fill="none" stroke="orange" stroke-width="4" transform="rotate(-25 50 50)"/>
+        <rect x="26" y="28" width="48" height="12" fill="white"/>
+        <rect x="44" y="28" width="12" height="44" fill="white"/>
+    </svg>
+    <div>
+        <h1>ТехноСвят ЕООД</h1>
+        <p><i>Технологии за вашия дом и офис</i></p>
+    </div>
+</header>
+
+<nav class="horizontalno">
+    <ul>
+        <li><a href="firma.html">За фирмата</a>
+            <ul>
+                <li><a href="partnori.html">Партньори</a></li>
+                <li><a href="razvitie.html">Развитие</a></li>
+            </ul>
+        </li>
+        <li><a href="produkti.html">Продукти</a></li>
+        <li><a href="porachki.html">Поръчки</a></li>
+        <li><a href="mnenia.html">Мнения</a></li>
+        <li><a href="index.html">Работа</a></li>
+        <li><a href="testove.html">Тест</a></li>
+        <li><a href="faktura.html">Фактура</a></li>
+        <li><a href="#">За собственика</a>
+            <ul>
+                <li><a href="film.html">Филм</a></li>
+                <li><a href="muzika.html">Музика</a></li>
+                <li><a href="klip.html">Клип</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+
+<div class="teloto">
+    <nav class="vertikalno">
+        <h3>Категории</h3>
+        <ul>
+            <li><a href="produkti.html">Всички продукти</a></li>
+            <li><a href="produkti.html#smartfon">Смартфони</a></li>
+            <li><a href="produkti.html#slushalki">Слушалки</a></li>
+            <li><a href="produkti.html#laptop">Лаптопи</a></li>
+            <li><a href="produkti.html#tablet">Таблети</a></li>
+            <li><a href="produkti.html#monitor">Монитори</a></li>
+        </ul>
+    </nav>
+
+<main>
+    <h2>Електронна фактура</h2>
+    <p>Попълнете редовете. Стойността на всеки ред и общите суми се изчисляват автоматично.</p>
+
+    <section class="faktura">
+        <div class="faktura-vatre">
+
+            <div class="zaglavie">
+                <span></span>
+                <span>Артикул</span>
+                <span>Количество</span>
+                <span>Мерна единица</span>
+                <span></span>
+                <span>Цена без ДДС</span>
+                <span>Валута</span>
+                <span></span>
+                <span class="dyasno">Стойност</span>
+            </div>
+
+            <div id="redove"></div>
+
+            <p class="dolu">
+                <button type="button" class="ikona" id="dobaviDolu" title="Добави ред най-долу">+</button>
+                <span>« Добави ред</span>
+            </p>
+
+            <p class="dds-izbor">
+                <label>ДДС:
+                    <select id="ddsProcent">
+                        <option value="0">0%</option>
+                        <option value="5">5%</option>
+                        <option value="9">9%</option>
+                        <option value="20" selected>20%</option>
+                    </select>
+                </label>
+            </p>
+
+            <div id="sumi"></div>
+        </div>
+    </section>
+
+    <script>
+        /* ============ ДАННИ ЗА ПАДАЩИТЕ СПИСЪЦИ ============ */
+        var merniEdinici = ["бр.", "дни", "кг.", "литри", "месец"];
+
+        // [какво се показва в сумите, какво пише в списъка]
+        var valuti = [
+            ["лв.", "лв. (BGN)"],
+            ["€", "€ (EUR)"],
+            ["$", "$ (USD)"],
+            ["£", "£ (GBP)"],
+            ["CHF", "CHF"]
+        ];
+
+        var redove = document.getElementById("redove");
+
+        /* ============ СЪЗДАВАНЕ НА РЕД ============ */
+        function noviRed() {
+            var optMerki = "";
+            for (var i = 0; i < merniEdinici.length; i++) {
+                optMerki += '<option value="' + merniEdinici[i] + '">' + merniEdinici[i] + '</option>';
+            }
+
+            var optValuti = "";
+            for (var j = 0; j < valuti.length; j++) {
+                optValuti += '<option value="' + valuti[j][0] + '">' + valuti[j][1] + '</option>';
+            }
+
+            var red = document.createElement("div");
+            red.className = "red";
+            red.innerHTML =
+                '<div class="deistvia">' +
+                    '<button type="button" class="ikona" data-deistvie="gore" title="Добави ред отгоре">+</button>' +
+                    '<button type="button" class="ikona" data-deistvie="iztrii" title="Изтрий този ред">x</button>' +
+                '</div>' +
+                '<input type="text" class="artikul" placeholder="Артикул">' +
+                '<input type="number" class="kolichestvo" value="1" min="0" step="0.01">' +
+                '<select class="merka">' + optMerki + '</select>' +
+                '<span class="znak">×</span>' +
+                '<input type="number" class="cena" value="0" min="0" step="0.01">' +
+                '<select class="valuta">' + optValuti + '</select>' +
+                '<span class="znak">=</span>' +
+                '<span class="stoynost">0.00 лв.</span>';
+            return red;
+        }
+
+        /* ============ ИЗЧИСЛЕНИЯ ============ */
+        // връща число с 2 цифри след запетаята, например 1234.5 -> "1234.50"
+        function pari(stotinki) {
+            return (stotinki / 100).toFixed(2);
+        }
+
+        function presmetni() {
+            var vsichkiRedove = redove.querySelectorAll(".red");
+            var sumi = {};   // за всяка валута: сума в стотинки (цели числа, за да няма грешки със запетаята)
+
+            for (var i = 0; i < vsichkiRedove.length; i++) {
+                var red = vsichkiRedove[i];
+                var kolichestvo = parseFloat(red.querySelector(".kolichestvo").value) || 0;
+                var cena = parseFloat(red.querySelector(".cena").value) || 0;
+                var valuta = red.querySelector(".valuta").value;
+
+                var stoynost = Math.round(kolichestvo * cena * 100);   // в стотинки
+                red.querySelector(".stoynost").textContent = pari(stoynost) + " " + valuta;
+
+                if (sumi[valuta] === undefined) { sumi[valuta] = 0; }
+                sumi[valuta] += stoynost;
+            }
+
+            var ddsProcent = parseFloat(document.getElementById("ddsProcent").value);
+
+            var html = '<table class="obshti"><tr>' +
+                '<th>Валута</th><th>Сума без ДДС</th><th>ДДС (' + ddsProcent + '%)</th><th>Сума с ДДС (за плащане)</th></tr>';
+
+            for (var k = 0; k < valuti.length; k++) {
+                var v = valuti[k][0];
+                if (sumi[v] !== undefined) {
+                    var bezDds = sumi[v];
+                    var dds = Math.round(bezDds * ddsProcent / 100);
+                    var sDds = bezDds + dds;
+                    html += '<tr><td>' + v + '</td>' +
+                        '<td>' + pari(bezDds) + ' ' + v + '</td>' +
+                        '<td>' + pari(dds) + ' ' + v + '</td>' +
+                        '<td class="obshto-plashtane">' + pari(sDds) + ' ' + v + '</td></tr>';
+                }
+            }
+            html += '</table>';
+            document.getElementById("sumi").innerHTML = html;
+        }
+
+        /* ============ БУТОНИТЕ + И x ============ */
+        redove.addEventListener("click", function (e) {
+            var buton = e.target.closest("button");
+            if (buton === null) { return; }
+
+            var red = buton.closest(".red");
+            var deistvie = buton.getAttribute("data-deistvie");
+
+            if (deistvie === "gore") {
+                redove.insertBefore(noviRed(), red);          // нов ред ОТГОРЕ на този
+            } else if (deistvie === "iztrii") {
+                if (redove.children.length > 1) {
+                    redove.removeChild(red);                  // изтрива този ред
+                } else {
+                    redove.replaceChild(noviRed(), red);      // последният ред само се изчиства
+                }
+            }
+            presmetni();
+        });
+
+        // бутонът "+" под редовете: нов ред най-долу
+        document.getElementById("dobaviDolu").addEventListener("click", function () {
+            redove.appendChild(noviRed());
+            presmetni();
+        });
+
+        // при всяка промяна в полетата се смята отново
+        redove.addEventListener("input", presmetni);
+        redove.addEventListener("change", presmetni);
+        document.getElementById("ddsProcent").addEventListener("change", presmetni);
+
+        /* ============ СТАРТ: 3 празни реда ============ */
+        for (var n = 0; n < 3; n++) {
+            redove.appendChild(noviRed());
+        }
+        presmetni();
+    </script>
+</main>
+
+<aside class="novini">
+    <h3>Новини</h3>
+    <article><h4><time datetime="2026-10-20">20.10.2026</time></h4><p>Нови смартфони на склад!</p></article>
+    <article><h4><time datetime="2026-10-15">15.10.2026</time></h4><p>Отстъпка 10% за есенните поръчки.</p></article>
+    <article><h4><time datetime="2026-10-01">01.10.2026</time></h4><p>Отваряме нов магазин във Варна.</p></article>
+</aside>
+</div>
+
+<footer>
+    <p>&copy; 2026 ТехноСвят ЕООД. Всички права запазени.</p>
+</footer>
+
+</body>
+</html>
